@@ -1,6 +1,6 @@
 # Configuration independent acceptance
 
-Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `d0aad3510015b2d04c0c2a098014258778139b59` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
+Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `5a2ae109eda31ace4a497499abe0b444fa0c78aa` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
 
 ## Windows prerequisites
 
@@ -17,7 +17,7 @@ From this repository, using Node 26.13.0 and pnpm 12.16.1, generate and review t
 
 ```powershell
 pnpm install --no-frozen-lockfile
-if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch 'd0aad3510015b2d04c0c2a098014258778139b59')) { throw 'Candidate not resolved' }
+if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch '5a2ae109eda31ace4a497499abe0b444fa0c78aa')) { throw 'Candidate not resolved' }
 pnpm typecheck
 pnpm db:migrate
 pnpm test:postgres
@@ -46,5 +46,5 @@ Test identities are deliberately synthetic and restricted to this host. Never de
 
 - DB-01: real scoped migration, runtime privilege checks, cross-owner denial, application tenant denial, owner-level logical/PITR recovery and restart persistence. The current suites cover only a subset; record separate recovery and restart evidence. Record the applied Tagline and its change history, stop the host, restart the Docker Desktop backend without deleting volumes, restart the host and verify the same value and history before running mutating tests again.
 - Composition: candidate identity and reproducible lockfile; type/build checks; review the measured integration budget.
-- HTTP and browser: protected changes, own-request denial, stale digest, persisted settings, independent approval, keyboard and both presentation modes. Automated axe is not complete WCAG acceptance.
+- HTTP and browser: declaration evidence and effective revision metadata, protected changes, own-request denial, stale digest, persisted settings, independent approval, keyboard and both presentation modes. Automated axe is not complete WCAG acceptance.
 - After Configuration approval/merge, resolve accepted master, regenerate lockfile, repeat affected tests, then submit acceptance for approval. No template integration before the owner approves.
