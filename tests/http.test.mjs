@@ -55,3 +55,38 @@ test('governed request, independent approval, persistence, stale digest and CSRF
   assert.equal(history.status, 200)
   assert.ok(history.data.some(entry => entry.changeId === changeId && entry.next === value && entry.nextDefinition?.version === 1 && entry.nextDefinition?.owner === 'configuration' && entry.appliedAt === revision.effectiveAt))
 })
+
+test('rollback is independently approved, preserves history and refuses stale revision or foreign scope', async () => {
+  const key = 'organisation.legal-name'
+  const initial = await call(scope(groupA), 'alice')
+  const target = { scope: 'group', groupId: groupA }
+  async function applyValue(value) {
+    const view = await call(scope(groupA), 'alice')
+    const change = await call('/api/configuration/changes', 'alice', { target, set: { [key]: value }, expected: { [key]: view.data.digests[key] ?? null }, justification: { reasonCode: 'update' } })
+    assert.equal(change.status, 202)
+    const approved = await call('/api/configuration/changes/' + change.data.changeId + '/decision', 'bob', { changeDigest: change.data.digest, decision: 'approve' })
+    assert.equal(approved.data.status, 'applied')
+    return approved.data
+  }
+  const firstValue = 'Prior ' + randomUUID()
+  await applyValue(firstValue)
+  const second = await applyValue('Replacement ' + randomUUID())
+  const view = await call(scope(groupA), 'alice')
+  const body = { target, set: { [key]: firstValue }, expected: { [key]: view.data.digests[key] }, transition: { kind: 'rollback', key, expectedRevision: second.changeId, historyChangeId: second.changeId }, justification: { reasonCode: 'correction' } }
+  const stale = await call('/api/configuration/changes', 'alice', { ...body, transition: { ...body.transition, expectedRevision: initial.data.storedRevisions?.[key] ?? null } })
+  assert.equal(stale.status, 409)
+  const foreign = await call('/api/configuration/changes', 'alice', { ...body, target: { scope: 'group', groupId: groupB } })
+  assert.equal(foreign.status, 403)
+  const rollback = await call('/api/configuration/changes', 'alice', body)
+  assert.equal(rollback.status, 202)
+  assert.equal(rollback.data.status, 'awaiting')
+  assert.deepEqual(rollback.data.transition, body.transition)
+  const approved = await call('/api/configuration/changes/' + rollback.data.changeId + '/decision', 'bob', { changeDigest: rollback.data.digest, decision: 'approve' })
+  assert.equal(approved.data.status, 'applied')
+  const after = await call(scope(groupA), 'alice')
+  assert.equal(after.data.values[key], firstValue)
+  assert.equal(after.data.storedRevisions[key], rollback.data.changeId)
+  const history = await call('/api/configuration/history?scope=group&groupId=' + groupA, 'alice')
+  assert.ok(history.data.some(entry => entry.changeId === second.changeId))
+  assert.ok(history.data.some(entry => entry.changeId === rollback.data.changeId && entry.transition?.kind === 'rollback'))
+})

@@ -21,7 +21,7 @@
     "test:browser:install": "playwright install chromium"
   },
   "dependencies": {
-    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#5a2ae109eda31ace4a497499abe0b444fa0c78aa",
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#8972ba10a97dbe20a5e1846ec5e419404029e2b6",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
     "nuxt": "4.6.4",
     "vue": "^3.5.44",
