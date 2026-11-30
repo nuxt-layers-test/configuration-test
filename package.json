@@ -1,0 +1,39 @@
+{
+  "name": "configuration-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Configuration consumer acceptance on Docker Desktop",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "26.13.0",
+    "pnpm": "12.16.1"
+  },
+  "scripts": {
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "build": "nuxt build",
+    "dev": "nuxt dev --host 127.0.0.1 --port 3108",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test:postgres": "node --test tests/postgres.test.mjs",
+    "test:http": "node --test tests/http.test.mjs",
+    "test:browser": "playwright test",
+    "test:browser:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#a3ebbed5bd0896ee5cab57b9ecf96a82c478f55e",
+    "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
+    "nuxt": "4.6.4",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.15.6",
+    "typescript": "6.0.3",
+    "vue-tsc": "3.3.14"
+  }
+}

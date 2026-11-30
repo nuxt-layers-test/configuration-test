@@ -1,1 +1,49 @@
-# configuration-test
+# Configuration independent acceptance
+
+Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `a3ebbed5bd0896ee5cab57b9ecf96a82c478f55e` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
+
+## Windows prerequisites
+
+From the Infrastructure repository, start Docker Desktop and verify the current development consumer contract. Provision `configuration_test` once:
+
+```powershell
+.\scripts\verify-desktop-consumer-contract.ps1
+.\scripts\new-desktop-database-owner.ps1 -Owner configuration_test
+```
+
+If the owner already exists, retain its protected material; do not recreate it. A separately scoped second owner must exist for cross-owner denial. No bootstrap credentials are used by these tests.
+
+From this repository, using Node 26.13.0 and pnpm 12.16.1, generate and review the initial lockfile (not fabricated by the assistant):
+
+```powershell
+pnpm install --no-frozen-lockfile
+pnpm typecheck
+pnpm db:migrate
+pnpm test:postgres
+pnpm build
+pnpm test:browser:install
+```
+
+Set a synthetic test token in both terminals (use the same value, keep it local). In terminal 1:
+
+```powershell
+$env:CONFIGURATION_TEST_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLowerInvariant()
+pnpm dev
+```
+
+Terminal 2, after the server is available at http://127.0.0.1:3108:
+
+```powershell
+# Set CONFIGURATION_TEST_TOKEN to the same value privately.
+pnpm test:http
+pnpm test:browser
+```
+
+Test identities are deliberately synthetic and restricted to this host. Never deploy this application or expose its port externally. Only the migration script reads migration credentials. The host and tests read runtime credentials; the protected files never enter the repository.
+
+## Evidence required before approval
+
+- DB-01: real scoped migration, runtime privilege checks, cross-owner denial, application tenant denial, owner-level logical/PITR recovery and restart persistence. The current suites cover only a subset; record separate recovery and restart evidence.
+- Composition: candidate identity and reproducible lockfile; type/build checks; review the measured integration budget.
+- HTTP and browser: protected changes, own-request denial, stale digest, persisted settings, independent approval, keyboard and both presentation modes. Automated axe is not complete WCAG acceptance.
+- After Configuration approval/merge, resolve accepted master, regenerate lockfile, repeat affected tests, then submit acceptance for approval. No template integration before the owner approves.
