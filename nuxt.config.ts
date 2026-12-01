@@ -23,6 +23,8 @@ export default defineNuxtConfig({
       },
     }],
   },
+  // The Node-only acceptance host supports BigInt in server bundles.
+  nitro: { esbuild: { options: { target: 'es2022' } } },
   runtimeConfig: { themeManager: { mode: 'test' } },
   css: ['~/assets/css/acceptance.css'],
   app: { head: { htmlAttrs: { lang: 'en-GB' }, title: 'Configuration acceptance' } },

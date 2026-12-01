@@ -23,7 +23,7 @@
     "toolchain:verify": "node scripts/verify-toolchain.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#a41851c7747285352233db7e77dd831811a4f902",
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#ccfd48006d0e523d7e6a36f8f5e3081b435bcea6",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
     "nuxt": "4.7.1",
     "vue": "3.5.46",
