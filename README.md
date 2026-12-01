@@ -1,6 +1,6 @@
 # Configuration independent acceptance
 
-Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `a41851c7747285352233db7e77dd831811a4f902` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
+Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `ccfd48006d0e523d7e6a36f8f5e3081b435bcea6` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
 
 ## Windows prerequisites
 
@@ -17,7 +17,7 @@ From this repository, using the baseline adopted from application-test-template 
 
 ```powershell
 pnpm install --no-frozen-lockfile
-if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch 'a41851c7747285352233db7e77dd831811a4f902')) { throw 'Candidate not resolved' }
+if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch 'ccfd48006d0e523d7e6a36f8f5e3081b435bcea6')) { throw 'Candidate not resolved' }
 pnpm toolchain:verify
 pnpm typecheck
 pnpm db:migrate
