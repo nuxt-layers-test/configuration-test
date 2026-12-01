@@ -22,20 +22,22 @@ pnpm typecheck
 pnpm db:migrate
 pnpm test:postgres
 pnpm build
-pnpm test:browser:install
 ```
 
-Set a synthetic test token in both terminals (use the same value, keep it local). In terminal 1:
+Initialise the Git-ignored local session file once; the server and acceptance commands load the same token automatically. Clear any old environment override in each terminal. In terminal 1:
 
 ```powershell
-$env:CONFIGURATION_TEST_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLowerInvariant()
+Remove-Item Env:CONFIGURATION_TEST_TOKEN -ErrorAction SilentlyContinue
+pnpm dev:session
 pnpm dev
 ```
 
 Terminal 2, after the server is available at http://127.0.0.1:3108:
 
 ```powershell
-# Set CONFIGURATION_TEST_TOKEN to the same value privately.
+Remove-Item Env:CONFIGURATION_TEST_TOKEN -ErrorAction SilentlyContinue
+$env:PLAYWRIGHT_BROWSERS_PATH = '0'
+pnpm test:browser:install
 pnpm test:http
 pnpm test:browser
 ```
