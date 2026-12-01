@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "description": "Independent Configuration consumer acceptance on Docker Desktop",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": "26.13.0",
-    "pnpm": "12.16.1"
+    "node": "26.14.0",
+    "pnpm": "12.25.1"
   },
   "scripts": {
     "postinstall": "nuxt prepare",
@@ -19,23 +19,24 @@
     "test:http": "node --env-file=.env.configuration-test --test tests/http.test.mjs",
     "test:browser": "node --env-file=.env.configuration-test ./node_modules/@playwright/test/cli.js test",
     "test:browser:install": "playwright install chromium",
-    "dev:session": "node scripts/init-local-session.mjs"
+    "dev:session": "node scripts/init-local-session.mjs",
+    "toolchain:verify": "node scripts/verify-toolchain.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#868a5b4da673a2f5be7904bfbe7403a84905c3d9",
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#a41851c7747285352233db7e77dd831811a4f902",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
-    "nuxt": "4.6.4",
-    "vue": "^3.5.44",
-    "vue-router": "^5.4.0",
+    "nuxt": "4.7.1",
+    "vue": "3.5.46",
+    "vue-router": "5.6.0",
     "pg": "^8.16.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
     "@playwright/test": "1.65.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "26.6.11",
     "@types/pg": "^8.15.6",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.14",
-    "tsx": "^4.20.6"
+    "tsx": "4.23.15"
   }
 }

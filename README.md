@@ -1,6 +1,6 @@
 # Configuration independent acceptance
 
-Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `868a5b4da673a2f5be7904bfbe7403a84905c3d9` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
+Candidate-only acceptance branch. Consumes the exact proposed Configuration commit `a41851c7747285352233db7e77dd831811a4f902` through its public contract, never private files. Do not merge this branch with the candidate pin. This is a loopback-only synthetic IAM fixture with a real, dedicated PostgreSQL owner; it is not proof of production IAM integration.
 
 ## Windows prerequisites
 
@@ -13,11 +13,12 @@ From the Infrastructure repository, start Docker Desktop and verify the current 
 
 If the owner already exists, retain its protected material; do not recreate it. A separately scoped second owner must exist for cross-owner denial. No bootstrap credentials are used by these tests.
 
-From this repository, using Node 26.13.0 and pnpm 12.16.1, generate and review the initial lockfile (not fabricated by the assistant):
+From this repository, using the baseline adopted from application-test-template at `f16390b00420455683aa1a27c0f53a18d8b28182` (see `toolchain.json`), generate and review the initial lockfile (not fabricated by the assistant):
 
 ```powershell
 pnpm install --no-frozen-lockfile
-if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch '868a5b4da673a2f5be7904bfbe7403a84905c3d9')) { throw 'Candidate not resolved' }
+if (-not (Select-String -Path pnpm-lock.yaml -SimpleMatch 'a41851c7747285352233db7e77dd831811a4f902')) { throw 'Candidate not resolved' }
+pnpm toolchain:verify
 pnpm typecheck
 pnpm db:migrate
 pnpm test:postgres
