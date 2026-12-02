@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@nuxt-layers/configuration':
-        specifier: github:nuxt-layers/configuration#master
-        version: https://codeload.github.com/nuxt-layers/configuration/tar.gz/cde435c69f85a1722eb9a1761b04aeb185533306(nuxt@4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.1))(rollup@4.69.1)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))(vue-tsc@3.3.14(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
+        specifier: github:nuxt-layers/configuration#cbe6dea4326afc04b935e27a89388bdb2f71cc32
+        version: https://codeload.github.com/nuxt-layers/configuration/tar.gz/cbe6dea4326afc04b935e27a89388bdb2f71cc32(nuxt@4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.1))(rollup@4.69.1)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))(vue-tsc@3.3.14(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@nuxt-layers/theme-manager':
         specifier: github:nuxt-layers/theme-manager#master
         version: https://codeload.github.com/nuxt-layers/theme-manager/tar.gz/1333f2ee1734d741acb088ec24a69125848c1527(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))
@@ -599,8 +599,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nuxt-layers/configuration@https://codeload.github.com/nuxt-layers/configuration/tar.gz/cde435c69f85a1722eb9a1761b04aeb185533306':
-    resolution: {gitHosted: true, integrity: sha512-An5nSdU5fQl32yB95j5pWMQyO8fZP5VTiX+GoQHrq6wnFPAebiblapv1D0yMV6f55XTTJC9Kp50LzKd1NKJuww==, tarball: https://codeload.github.com/nuxt-layers/configuration/tar.gz/cde435c69f85a1722eb9a1761b04aeb185533306}
+  '@nuxt-layers/configuration@https://codeload.github.com/nuxt-layers/configuration/tar.gz/cbe6dea4326afc04b935e27a89388bdb2f71cc32':
+    resolution: {gitHosted: true, integrity: sha512-GDi7Eu4lNxM7OOHCsG/pNn3I7pqjf/6bk2BUr1wXgiWn4UsII4XykHaHW/rdsL7xxMvZRLy700Qglda6HE6J5w==, tarball: https://codeload.github.com/nuxt-layers/configuration/tar.gz/cbe6dea4326afc04b935e27a89388bdb2f71cc32}
     version: 0.0.0
     engines: {node: '>=22'}
     peerDependencies:
@@ -3533,7 +3533,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nuxt-layers/configuration@https://codeload.github.com/nuxt-layers/configuration/tar.gz/cde435c69f85a1722eb9a1761b04aeb185533306(nuxt@4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.1))(rollup@4.69.1)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))(vue-tsc@3.3.14(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
+  '@nuxt-layers/configuration@https://codeload.github.com/nuxt-layers/configuration/tar.gz/cbe6dea4326afc04b935e27a89388bdb2f71cc32(nuxt@4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.1))(rollup@4.69.1)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))(vue-tsc@3.3.14(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       nuxt: 4.7.1(@babel/plugin-syntax-jsx@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.7(@babel/core@7.29.16(supports-color@10.2.2)))(@oxc-project/types@0.160.0)(@types/node@26.6.11)(@vue/compiler-sfc@3.5.46)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.1))(rollup@4.69.1)(srvx@1.0.8)(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15))(vue-tsc@3.3.14(typescript@6.0.3))
       vue: 3.5.46(typescript@6.0.3)
