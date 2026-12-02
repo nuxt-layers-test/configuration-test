@@ -13,7 +13,7 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "build": "nuxt build",
-    "dev": "nuxt dev --dotenv .env.configuration-test --host 127.0.0.1 --port 3108",
+    "dev": "node scripts/init-local-session.mjs && nuxt dev --dotenv .env.configuration-test --host 127.0.0.1 --port 3108",
     "db:migrate": "tsx scripts/migrate.mjs",
     "test:postgres": "node --test tests/postgres.test.mjs",
     "test:http": "node --env-file=.env.configuration-test --test tests/http.test.mjs",
