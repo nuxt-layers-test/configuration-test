@@ -13,7 +13,7 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "build": "nuxt build",
-    "dev": "nuxt dev --dotenv .env.configuration-test --host 127.0.0.1 --port 3108",
+    "dev": "node scripts/init-local-session.mjs && nuxt dev --dotenv .env.configuration-test --host 127.0.0.1 --port 3108",
     "db:migrate": "tsx scripts/migrate.mjs",
     "test:postgres": "node --test tests/postgres.test.mjs",
     "test:http": "node --env-file=.env.configuration-test --test tests/http.test.mjs",
@@ -23,7 +23,7 @@
     "toolchain:verify": "node scripts/verify-toolchain.mjs"
   },
   "dependencies": {
-    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#master",
+    "@nuxt-layers/configuration": "github:nuxt-layers/configuration#cbe6dea4326afc04b935e27a89388bdb2f71cc32",
     "@nuxt-layers/theme-manager": "github:nuxt-layers/theme-manager#master",
     "nuxt": "4.7.1",
     "vue": "3.5.46",

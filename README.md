@@ -25,11 +25,10 @@ pnpm test:postgres
 pnpm build
 ```
 
-Initialise the Git-ignored local session file once; the server and acceptance commands load the same token automatically. Clear any old environment override in each terminal. In terminal 1:
+The dev command creates the Git-ignored local session file if missing; the server and acceptance commands load the same token automatically. Clear any old environment override in each terminal. In terminal 1:
 
 ```powershell
 Remove-Item Env:CONFIGURATION_TEST_TOKEN -ErrorAction SilentlyContinue
-pnpm dev:session
 pnpm dev
 ```
 
