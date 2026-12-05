@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  extends: ['@nuxt-layers/theme-manager', '@nuxt-layers/configuration'],
+  extends: ['@nuxt-layers/theme-manager', '@nuxt-layers/configuration', '@nuxt-layers/ui'],
   devtools: { enabled: false },
   devServer: { host: '127.0.0.1', port: 3108 },
   // Keep the synthetic test session on browser HTTP requests, not internal SSR fetches.
