@@ -70,7 +70,7 @@ test.describe('adaptive Configuration workspace', () => {
       const workspace = page.locator('[class~="@container/workspace"]').first()
       await expect(workspace).toBeVisible()
       const actualWidth = (await workspace.boundingBox())!.width
-      if (actualWidth >= 768) {
+      if (actualWidth >= 48 * await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))) {
         await expect(compact).toBeHidden()
         await nav.getByRole('button', { name: /^Appearance \(/ }).click()
       } else {
