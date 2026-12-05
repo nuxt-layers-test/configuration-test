@@ -1,2 +1,3 @@
 @import "@nuxt-layers/theme-manager/presentation.css";
 @import "@nuxt-layers/configuration/tailwind.css";
+@import "@nuxt-layers/ui/tailwind.css";
