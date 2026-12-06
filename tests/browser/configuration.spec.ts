@@ -48,6 +48,15 @@ async function accessible(page: import('@playwright/test').Page) {
 async function noOverflow(page: import('@playwright/test').Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true)
 }
+async function passiveBadge(badge: import('@playwright/test').Locator, role: string) {
+  await expect(badge).toBeVisible()
+  await expect(badge).toHaveJSProperty('tagName', 'SPAN')
+  await expect(badge).toHaveJSProperty('tabIndex', -1)
+  await expect(badge).toHaveClass(new RegExp('bg-fill-' + role + '-default'))
+  await expect(badge).toHaveClass(new RegExp('text-pen-' + role + '-default'))
+  await expect(badge).toHaveClass(/rounded-full/)
+  expect(await badge.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth))).toBe(0)
+}
 const dimensions = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]] as const
 
 test.describe('adaptive Configuration workspace', () => {
@@ -65,6 +74,9 @@ test.describe('adaptive Configuration workspace', () => {
     const setting = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Tagline', exact: true }) })
     const edit = setting.getByRole('button', { name: 'Change', exact: true })
     await expect(setting).toBeVisible()
+    await passiveBadge(setting.getByText('Low risk', { exact: true }), 'success')
+    const siteName = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Site name', exact: true }) })
+    await passiveBadge(siteName.getByText('Medium risk', { exact: true }), 'info')
     await expect(page.getByRole('heading', { level: 2, name: 'Logo', exact: true })).toBeHidden()
     for (const [width, height] of dimensions) {
       await page.setViewportSize({ width, height })
@@ -139,15 +151,18 @@ test.describe('adaptive Configuration workspace', () => {
     await mode()
     await page.getByRole('searchbox', { name: 'Search settings' }).fill('organisation.legal-name')
     const setting = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Legal name', exact: true }) })
+    await passiveBadge(setting.getByText('High risk: needs a second person', { exact: true }), 'warning')
     const value = 'Mobile approval ' + randomUUID()
     await setting.getByRole('button', { name: 'Change' }).tap()
     await setting.getByRole('textbox', { name: 'Legal name', exact: true }).fill(value)
     await setting.getByRole('button', { name: 'Save' }).tap()
     await expect(setting.getByRole('status')).toContainText('Sent for approval')
+    await passiveBadge(setting.getByText('A change is awaiting a decision', { exact: true }), 'notification')
     await page.getByRole('link', { name: /Changes awaiting a decision/ }).click()
     await mode()
     const request = page.getByRole('article', { name: 'Legal name' }).filter({ hasText: value })
     await expect(request).toBeVisible()
+    await passiveBadge(request.getByText('High risk: needs a second person', { exact: true }), 'warning')
     await expect(page.getByRole('navigation', { name: 'Configuration navigation' }).getByRole('link', { name: /Changes awaiting a decision/ })).toHaveAttribute('aria-current', 'page')
     await expect(request.getByRole('button', { name: 'Approve' })).toHaveCount(0)
     await expect(request.getByRole('button', { name: 'Withdraw' })).toBeVisible()
