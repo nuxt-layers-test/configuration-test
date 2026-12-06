@@ -64,12 +64,27 @@ test.describe('adaptive Configuration workspace', () => {
     const compact = nav.getByRole('combobox', { name: 'Setting categories' })
     const setting = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Tagline', exact: true }) })
     const edit = setting.getByRole('button', { name: 'Change', exact: true })
+    await expect(setting).toBeVisible()
+    await expect(page.getByRole('heading', { level: 2, name: 'Logo', exact: true })).toBeHidden()
     for (const [width, height] of dimensions) {
       await page.setViewportSize({ width, height })
       await expect(nav).toBeVisible()
       const workspace = page.locator('[class~="@container/workspace"]').first()
       await expect(workspace).toBeVisible()
       const actualWidth = (await workspace.boundingBox())!.width
+      const rootFontSize = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))
+      const pending = page.getByRole('link', { name: /Changes awaiting a decision/ })
+      const history = page.getByRole('link', { name: /Applied change history/ })
+      const searchBox = (await search.boundingBox())!
+      const pendingBox = (await pending.boundingBox())!
+      const historyBox = (await history.boundingBox())!
+      expect(pendingBox.height).toBeGreaterThanOrEqual(44)
+      expect(historyBox.height).toBeGreaterThanOrEqual(44)
+      expect(Math.abs(pendingBox.y - historyBox.y)).toBeLessThan(2)
+      if (actualWidth < 64 * rootFontSize) {
+        expect(searchBox.width).toBeGreaterThanOrEqual(actualWidth - 2)
+        expect(pendingBox.y).toBeGreaterThanOrEqual(searchBox.y + searchBox.height)
+      }
       if (actualWidth >= 48 * await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))) {
         await expect(compact).toBeHidden()
         await nav.getByRole('button', { name: /^Appearance \(/ }).click()
@@ -89,6 +104,7 @@ test.describe('adaptive Configuration workspace', () => {
       else { await edit.focus(); await page.keyboard.press('Enter') }
       const input = setting.getByRole('textbox', { name: 'Tagline', exact: true })
       await expect(input).toBeFocused()
+      expect((await setting.getByRole('form', { name: 'Change Tagline' }).boundingBox())!.width).toBeLessThanOrEqual(44 * rootFontSize + 1)
       const original = await input.inputValue()
       await input.fill('Unsubmitted responsive draft')
       await noOverflow(page)
