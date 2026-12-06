@@ -32,7 +32,7 @@ test('real settings journey, keyboard and accessibility', async ({ page, context
   const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
   expect(results.violations.map(v => v.id)).toEqual([])
   await setting.getByRole('button', { name: 'Cancel' }).click()
-  await page.getByRole('link', { name: 'Applied change history' }).click()
+  await page.getByRole('link', { name: /Applied change history/ }).click()
   await expect(page.getByRole('heading', { name: 'Applied change history' })).toBeVisible()
   await expect(page.getByText(value, { exact: true }).first()).toBeVisible()
   const historyResults = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze()
@@ -73,18 +73,20 @@ test.describe('adaptive Configuration workspace', () => {
       await expect(workspace).toBeVisible()
       const actualWidth = (await workspace.boundingBox())!.width
       const rootFontSize = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))
-      const pending = page.getByRole('link', { name: /Changes awaiting a decision/ })
-      const history = page.getByRole('link', { name: /Applied change history/ })
-      const searchBox = (await search.boundingBox())!
-      const pendingBox = (await pending.boundingBox())!
-      const historyBox = (await history.boundingBox())!
-      expect(pendingBox.height).toBeGreaterThanOrEqual(44)
-      expect(historyBox.height).toBeGreaterThanOrEqual(44)
-      expect(Math.abs(pendingBox.y - historyBox.y)).toBeLessThan(2)
-      if (actualWidth < 64 * rootFontSize) {
-        expect(searchBox.width).toBeGreaterThanOrEqual(actualWidth - 2)
-        expect(pendingBox.y).toBeGreaterThanOrEqual(searchBox.y + searchBox.height)
+      const navigation = page.getByRole('navigation', { name: 'Configuration navigation' })
+      const settingsLink = navigation.getByRole('link', { name: 'Settings', exact: true })
+      await expect(settingsLink).toHaveAttribute('aria-current', 'page')
+      await expect(navigation.getByRole('link')).toHaveCount(3)
+      for (const link of await navigation.getByRole('link').all()) {
+        const target = (await link.boundingBox())!
+        expect(target.height).toBeGreaterThanOrEqual(44)
+        expect(target.width).toBeGreaterThanOrEqual(44)
+        expect(await link.evaluate(el => getComputedStyle(el).textDecorationLine)).toBe('none')
       }
+      const navigationBox = (await navigation.boundingBox())!
+      const searchBox = (await search.boundingBox())!
+      expect(searchBox.width).toBeGreaterThanOrEqual(actualWidth - 2)
+      expect(searchBox.y).toBeGreaterThanOrEqual(navigationBox.y + navigationBox.height)
       if (actualWidth >= 48 * await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))) {
         await expect(compact).toBeHidden()
         await nav.getByRole('button', { name: /^Appearance \(/ }).click()
@@ -146,6 +148,7 @@ test.describe('adaptive Configuration workspace', () => {
     await mode()
     const request = page.getByRole('article', { name: 'Legal name' }).filter({ hasText: value })
     await expect(request).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Configuration navigation' }).getByRole('link', { name: /Changes awaiting a decision/ })).toHaveAttribute('aria-current', 'page')
     await expect(request.getByRole('button', { name: 'Approve' })).toHaveCount(0)
     await expect(request.getByRole('button', { name: 'Withdraw' })).toBeVisible()
     await noOverflow(page)
@@ -155,8 +158,10 @@ test.describe('adaptive Configuration workspace', () => {
     await mode()
     await request.getByRole('button', { name: 'Approve' }).tap()
     await expect(page.getByRole('status').filter({ hasText: 'Approved and applied.' })).toBeVisible()
-    await page.getByRole('link', { name: 'Applied change history' }).click()
+    await page.getByRole('link', { name: /Applied change history/ }).click()
     await mode()
+    const historyNavigation = page.getByRole('navigation', { name: 'Configuration navigation' })
+    await expect(historyNavigation.getByRole('link', { name: /Applied change history/ })).toHaveAttribute('aria-current', 'page')
     const search = page.getByRole('searchbox', { name: 'Search history' })
     await search.fill('no-such-setting-xyz')
     await expect(page.getByText('No history entries match your search.')).toBeVisible()
@@ -171,5 +176,8 @@ test.describe('adaptive Configuration workspace', () => {
     await page.getByRole('button', { name: 'Cancel', exact: true }).tap()
     await expect(review).toBeFocused()
     await expect(page.getByRole('heading', { name: 'Review rollback — Legal name' })).toHaveCount(0)
+    await historyNavigation.getByRole('link', { name: 'Settings', exact: true }).tap()
+    await expect(page).toHaveURL(new RegExp('groupId=' + group))
+    await expect(page.getByRole('navigation', { name: 'Configuration navigation' }).getByRole('link', { name: 'Settings', exact: true })).toHaveAttribute('aria-current', 'page')
   })
 })
