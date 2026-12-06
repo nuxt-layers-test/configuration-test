@@ -75,8 +75,6 @@ test.describe('adaptive Configuration workspace', () => {
     const edit = setting.getByRole('button', { name: 'Change', exact: true })
     await expect(setting).toBeVisible()
     await passiveBadge(setting.getByText('Low risk', { exact: true }), 'success')
-    const siteName = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Site name', exact: true }) })
-    await passiveBadge(siteName.getByText('Medium risk', { exact: true }), 'info')
     await expect(page.getByRole('heading', { level: 2, name: 'Logo', exact: true })).toBeHidden()
     for (const [width, height] of dimensions) {
       await page.setViewportSize({ width, height })
@@ -106,7 +104,9 @@ test.describe('adaptive Configuration workspace', () => {
         await expect(compact).toBeVisible()
         await compact.selectOption('appearance')
       }
-      await expect(page.getByRole('heading', { level: 2, name: 'Logo', exact: true })).toBeVisible()
+      const logo = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 2, name: 'Logo', exact: true }) })
+      await expect(logo).toBeVisible()
+      await passiveBadge(logo.getByText('Medium risk', { exact: true }), 'info')
       await expect(setting).toBeHidden()
       await search.fill('site.tagline')
       await expect(setting).toBeVisible()
